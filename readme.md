@@ -1,29 +1,57 @@
 # GameSafeLinker
 
-GameSafeLinker is a utility designed to manage game directories or save files using Windows junction points. By creating a directory junction, the tool links a default game folder to a custom destination folder. This is often used to redirect local save games to a cloud storage directory for automatic backups, while the game continues to read and write to its original path.
+**Move a game's save folder somewhere else, and the game still finds its saves.**
 
-## Permissions and Security
+GameSafeLinker moves a folder to a new place and leaves a hidden Windows *junction* behind. The game keeps reading and writing its normal path, while the files really live in the new folder. This is handy for keeping saves in a cloud-synced folder, on a bigger drive, or in a tidy "Games" folder.
 
-This program requires administrator rights to run. The Windows operating system restricts the creation of directory junctions to elevated users. Without these permissions, the tool cannot create the necessary folder links.
+![How GameSafeLinker works: the game still saves to the old path, a hidden junction points to the real files in the new folder](docs/how-it-works.png)
 
-## Available Versions
+## How to use it
 
-| Format | File Extension | Use Case | Prerequisites |
-| --- | --- | --- | --- |
-| Source Code | .pyw | Reviewing the code or running the script manually | Python environment installed |
-| Standalone | .exe | Quick use without installing any development tools. Download it from the [latest release](../../releases/latest) | None |
-
-## How it works
-
-A Windows junction acts like a transparent shortcut for folders. When a game saves progress to its standard folder, Windows automatically redirects the files to the target folder set by GameSafeLinker. This allows the files to be stored safely in a different location without modifying the game itself.
-
-## Usage
+| 1. Start the program | 2. Move a folder |
+|---|---|
+| ![The GameSafeLinker window with one Start button](docs/window.png) | ![Message after a successful move](docs/success.png) |
+| Confirm the Windows administrator prompt, then click **Start**. | Choose the folder to move, then the target folder. The result shows where the files are now and where the link is. |
 
 1. Start GameSafeLinker and confirm the administrator prompt.
 2. Click **Start** and choose the folder you want to move (for example a game's save folder).
 3. Choose the target folder (for example a cloud storage folder). The folder is moved there and a hidden link is left at the old location.
 
-If the target already contains a folder with the same name, nothing is moved. If the link cannot be created, the folder is moved back.
+If the target already contains a folder with the same name, nothing is moved. If the link cannot be created, the folder is moved back, so the game never ends up without its saves.
+
+## Examples
+
+- **Cloud backup:** move `Documents\My Games\Skyline` into your OneDrive, Dropbox or Google Drive folder. Every save is backed up automatically.
+- **Bigger drive:** move a huge mod or save folder from the system drive to another disk.
+- **Tidy folders:** keep all your saves together in one `Games` folder.
+
+## Undo it
+
+The link is just a shortcut for Windows, so undoing is easy:
+
+1. Delete the link (it is hidden, so turn on *Show hidden files* in Explorer, or use this command, which only removes the link and never the files):
+
+   ```
+   rmdir "C:\Users\You\Documents\My Games\Skyline"
+   ```
+2. Move the folder from the target back to its old place.
+
+## Permissions and security
+
+This program requires administrator rights to run. The Windows operating system restricts the creation of directory junctions to elevated users. Without these permissions, the tool cannot create the necessary folder links. The program only moves the one folder you choose and creates a hidden link at the old place.
+
+## Available versions
+
+| Format | File extension | Use case | Prerequisites |
+| --- | --- | --- | --- |
+| Source code | .pyw | Reviewing the code or running the script manually | Python environment installed |
+| Standalone | .exe | Quick use without installing any development tools. Download it from the [latest release](../../releases/latest) | None |
+
+Windows SmartScreen may warn because the .exe is not signed: click *More info*, then *Run anyway*.
+
+## How it works
+
+A Windows junction acts like a transparent shortcut for folders. When a game saves progress to its standard folder, Windows automatically redirects the files to the target folder set by GameSafeLinker. This allows the files to be stored safely in a different location without modifying the game itself.
 
 ## License
 
